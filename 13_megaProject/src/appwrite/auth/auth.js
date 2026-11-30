@@ -52,8 +52,7 @@ class AuthObj{
     }
     async logOut(){
         try{
-            await this.account.deleteSessions()
-            return true
+           return await this.account.deleteSessions()
         }
         catch(error){
             console.log(error)
