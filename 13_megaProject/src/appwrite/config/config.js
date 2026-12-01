@@ -143,3 +143,7 @@ class configObj {
         }
     }
 }
+
+const configService = new configObj()
+
+export default configService

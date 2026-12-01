@@ -4,6 +4,7 @@ import AuthService from './appwrite/auth/auth'
 import { useDispatch } from 'react-redux'
 import { login, logout } from './store/authSlice'
 import { Header, Footer } from './components'
+import Login from './components/Login'
 function App() {
   const [loading, setLoading] = useState(true)
   const dispatch = useDispatch()
@@ -21,13 +22,14 @@ function App() {
   return loading ? (
     <>
       <Header />
-      <h1>Currently Loading the Data</h1>
+      <Login/>
       <Footer />
     </>
   ) : (
     <>
       <Header />
-      <h1>Data Got Loaded Successfully</h1>
+      <Login/>
+      
       <Footer />
     </>
   )
