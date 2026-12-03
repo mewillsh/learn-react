@@ -5,6 +5,7 @@ import { useDispatch } from 'react-redux'
 import { login, logout } from './store/authSlice'
 import { Header, Footer } from './components'
 import Login from './components/Login'
+import Signup from './components/Signup'
 function App() {
   const [loading, setLoading] = useState(true)
   const dispatch = useDispatch()
@@ -22,14 +23,13 @@ function App() {
   return loading ? (
     <>
       <Header />
-      <Login/>
+      loading the content
       <Footer />
     </>
   ) : (
     <>
       <Header />
-      <Login/>
-      
+      content got loaded successfully
       <Footer />
     </>
   )

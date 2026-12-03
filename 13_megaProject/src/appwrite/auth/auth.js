@@ -9,7 +9,7 @@ class AuthObj{
         .setProject(conf.appwriteProjectId); 
         this.account = new Account(this.client)
     }
-    async singUp({email,password,name}){
+    async signUp({email,password,name}){
         try{
             const user = await this.account.create({
                 userId:ID.unique(),
