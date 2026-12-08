@@ -11,7 +11,7 @@ class configObj {
         this.tableDb = new TablesDB(this.client)
         this.storage = new Storage(this.client)
     }
-    async createPost(slug, { title, content, featuredImage, status, userId }) {
+    async createPost({slug, title, content, featuredImage, status, userId }) {
         try {
             let result = await this.tableDb.createRow({
                 databaseId: conf.appwriteDatabaseId,
