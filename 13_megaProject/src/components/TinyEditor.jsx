@@ -1,9 +1,10 @@
 import { Editor } from '@tinymce/tinymce-react';
-
+import conf from '../conf/conf';
 function TinyEditor({onChange,value}) {
     return (
         <Editor
             value={value || ''}
+            apiKey={conf.tinyMce}
             init={{
                 height: 500,
                 menubar: true,

@@ -6,5 +6,6 @@ import { Logo } from "./logo";
 import Button from "./Button"
 import Input from "./input";
 import RTE from "./RTE"
+import Select from "./select";
 
-export {Header,Footer,Container,LogOutBtn,Logo,Button,Input,RTE}
+export {Header,Footer,Container,LogOutBtn,Logo,Button,Input,RTE,Select}

@@ -6,6 +6,7 @@ import { login, logout } from './store/authSlice'
 import { Header, Footer } from './components'
 import Login from './components/Login'
 import Signup from './components/Signup'
+import PostForm from './components/postForm/PostForm'
 function App() {
   const [loading, setLoading] = useState(true)
   const dispatch = useDispatch()

@@ -62,54 +62,134 @@ function PostForm({ post }) {
     }, [watch, slugTransform, setValue])
 
     return (
-        <form onSubmit={handleSubmit(handleFormSubmit)} className="flex flex-wrap">
-            <div className="w-2/3 px-2">
-                <Input
-                    label="Title :"
-                    placeholder="Title"
-                    className="mb-4"
-                    {...register("title", { required: true })}
-                />
-                <Input
-                    label="Slug :"
-                    placeholder="Slug"
-                    className="mb-4"
-                    {...register("slug", { required: true })}
-                    onInput={(e) => {
-                        setValue("slug", slugTransform(e.currentTarget.value), { shouldValidate: true });
-                    }}
-                />
-                <RTE label="Content :" name="content" control={control} defaultValue={getValues("content")} />
-            </div>
-            <div className="w-1/3 px-2">
-                <Input
-                    label="Featured Image :"
-                    type="file"
-                    className="mb-4"
-                    accept="image/png, image/jpg, image/jpeg, image/gif"
-                    {...register("image", { required: !post })}
-                />
-                {post && (
-                    <div className="w-full mb-4">
-                        <img
-                            src={configService.getFilePreview(post.featuredImage)}
-                            alt={post.title}
-                            className="rounded-lg"
-                        />
-                    </div>
+  <div className="max-w-7xl mx-auto px-4 py-8">
+    <div className="mb-8">
+      <h1 className="text-3xl font-bold text-slate-900">
+        {post ? "Edit Post" : "Create Post"}
+      </h1>
+      <p className="mt-2 text-slate-500">
+        {post
+          ? "Update your article and publish changes."
+          : "Write and publish a new article."}
+      </p>
+    </div>
+
+    <form
+      onSubmit={handleSubmit(handleFormSubmit)}
+      className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+    >
+      {/* Content Section */}
+      <div className="lg:col-span-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="mb-6 text-lg font-semibold text-slate-800">
+            Article Details
+          </h2>
+
+          <Input
+            label="Title"
+            placeholder="Enter post title..."
+            className="mb-5"
+            {...register("title", { required: true })}
+          />
+
+          <Input
+            label="Slug"
+            placeholder="auto-generated-slug"
+            className="mb-5"
+            {...register("slug", { required: true })}
+            onInput={(e) => {
+              setValue(
+                "slug",
+                slugTransform(e.currentTarget.value),
+                { shouldValidate: true }
+              );
+            }}
+          />
+
+          <div className="mt-6">
+            <RTE
+              label="Content"
+              name="content"
+              control={control}
+              defaultValue={getValues("content")}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Sidebar */}
+      <div>
+        <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="mb-6 text-lg font-semibold text-slate-800">
+            Publishing
+          </h2>
+
+          <Input
+            label="Featured Image"
+            type="file"
+            accept="image/png,image/jpg,image/jpeg,image/gif"
+            className="mb-5"
+            {...register("image", {
+              required: !post,
+            })}
+          />
+
+          {post && (
+            <div className="mb-6">
+              <p className="mb-2 text-sm font-medium text-slate-700">
+                Current Image
+              </p>
+
+              <img
+                src={configService.getFilePreview(
+                  post.featuredImage
                 )}
-                <Select
-                    options={["active", "inactive"]}
-                    label="Status"
-                    className="mb-4"
-                    {...register("status", { required: true })}
-                />
-                <Button type="submit" bgColor={post ? "bg-green-500" : undefined} className="w-full">
-                    {post ? "Update" : "Submit"}
-                </Button>
+                alt={post.title}
+                className="
+                  h-52
+                  w-full
+                  rounded-xl
+                  object-cover
+                  border
+                  border-slate-200
+                "
+              />
             </div>
-        </form>
-    )
+          )}
+
+          <Select
+            options={["active", "inactive"]}
+            label="Status"
+            className="mb-6"
+            {...register("status", {
+              required: true,
+            })}
+          />
+
+          <Button
+            type="submit"
+            className={`
+              w-full
+              py-3
+              rounded-lg
+              font-medium
+              text-white
+              transition
+              ${
+                post
+                  ? "bg-emerald-600 hover:bg-emerald-700"
+                  : "bg-blue-600 hover:bg-blue-700"
+              }
+            `}
+          >
+            {post ? "Update Post" : "Publish Post"}
+          </Button>
+        </div>
+      </div>
+    </form>
+  </div>
+);
+
 }
 
 export default PostForm
