@@ -1,7 +1,7 @@
 import configService from "../appwrite/config/config";
 import { Link } from "react-router-dom";
 
-function Card({ title, featuredImage, $id, ref }) {
+function Card({ title, featuredImage, $id, ref ,...props}) {
   return (
     <Link to={`/post/${$id}`} className="block">
       <div

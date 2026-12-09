@@ -16,13 +16,14 @@ class configObj {
             let result = await this.tableDb.createRow({
                 databaseId: conf.appwriteDatabaseId,
                 tableId: conf.appwriteCollectionId,
-                rowId: slug,
+                rowId: ID.unique(),
                 data: {
                     title: title,
                     content: content,
                     featuredImage: featuredImage,
                     status: status,
-                    userId: userId
+                    userId: userId,
+                    slug: slug
                 }
             })
             console.log("DB insertion Result: ",result)
@@ -35,25 +36,25 @@ class configObj {
 
     async getPost(slug) {
         try {
-            let result = await this.tableDb.getRow({
+            let result = await this.tableDb.listRows({
                 databaseId: conf.appwriteDatabaseId,
                 tableId: conf.appwriteCollectionId,
-                rowId: slug
+                queries:[Query.equal("slug",slug)]
             })
             console.log("DB fetch Post Result: ",result)
-            return result
+            return result.rows[0] || null
         } catch (error) {
             console.log("DB fetch Post Error: ",error)
             return null
         }
     }
 
-    async getAllPost() {
+    async getAllPost(queries = [Query.equal("status","active")]) {
         try {
             let result = await this.tableDb.listRows({
                 databaseId: conf.appwriteDatabaseId,
                 tableId: conf.appwriteCollectionId,
-                queries : [Query.equal("status","active")]
+                queries : queries
             })
             console.log("DB fetch Post Results: ",result)
             return result
@@ -63,17 +64,18 @@ class configObj {
         }
     }    
 
-    async UpdatePost(slug, { title, content, featuredImage, status }) {
+    async UpdatePost(rowId, { title, content, featuredImage, status,slug }) {
         try {
             let result = await this.tableDb.updateRow({
                 databaseId: conf.appwriteDatabaseId,
                 tableId: conf.appwriteCollectionId,
-                rowId: slug,
+                rowId: rowId,
                 data: {
                     title: title,
                     content: content,
                     featuredImage: featuredImage,
-                    status: status
+                    status: status,
+                    slug:slug
                 }
             })
             console.log(`DB post Updation Result: ${result}`)
@@ -82,22 +84,20 @@ class configObj {
             console.log(`DB post Updation Error ${error}`)
             return null
         }
-
-
     }
 
-    async DeletePost(slug) {
+    async DeletePost(rowId) {
         try {
             let result = await this.tableDb.deleteRow({
                 databaseId: conf.appwriteDatabaseId,
                 tableId: conf.appwriteCollectionId,
-                rowId: slug
+                rowId: rowId
             })
             console.log(`DB post Deleted Result: ${result}`)
-            return result
+            return true
         } catch (error) {
             console.log(`DB post Deletion Error ${error}`)
-            return null
+            return false
         }
 
     }   
@@ -122,15 +122,16 @@ class configObj {
                 bucketId:conf.appwriteBucketId,
                 fileId:fileId
             })
-            return result
+            return true
         } catch (error) {
             console.log("DeletePostImage :: config.js Error",error)
+            return false
         }
     }
 
-    async PreviewPostImage(fileId){
+    PreviewPostImage(fileId){
         try {
-            let result = await this.storage.getFilePreview({
+            let result = this.storage.getFilePreview({
                 bucketId:conf.appwriteBucketId,
                 fileId:fileId,
                 quality: 70,

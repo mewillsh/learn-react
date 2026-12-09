@@ -29,7 +29,7 @@ function PostForm({ post }) {
                 await configService.DeletePostImage(post.featuredImage)
             }
             if (dbPost) {
-                navigate(`post/${dbPost.$id}`)
+                navigate(`post/${dbPost.slug}`)
             }
         }
         else {
@@ -37,9 +37,9 @@ function PostForm({ post }) {
             if (file) {
                 let fileId = file.$id
                 data.featuredImage = fileId
-                const dbPost = await configService.createPost({ ...data,userId : userData.$id})
+                const dbPost = await configService.createPost({ ...data,userId : userData.$id,})
                 if (dbPost) {
-                    navigate(`post/${dbPost.$id}`)
+                    navigate(`post/${dbPost.slug}`)
                 }
             }
         }
