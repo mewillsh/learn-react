@@ -41,6 +41,7 @@ class configObj {
                 tableId: conf.appwriteCollectionId,
                 queries:[Query.equal("slug",slug)]
             })
+            console.log(slug)
             console.log("DB fetch Post Result: ",result)
             return result.rows[0] || null
         } catch (error) {
@@ -131,11 +132,9 @@ class configObj {
 
     PreviewPostImage(fileId){
         try {
-            let result = this.storage.getFilePreview({
+            let result = this.storage.getFileView({
                 bucketId:conf.appwriteBucketId,
-                fileId:fileId,
-                quality: 70,
-                output: 'auto'
+                fileId:fileId
             })
             console.log("PreviewPostImage :: config Returned Successfully")
             return result

@@ -17,7 +17,7 @@ export default function Post() {
     useEffect(() => {
         if (slug) {
             configService.getPost(slug).then((post) => {
-                if (post) setPost(post);
+                if (post) {setPost(post);}
                 else navigate("/");
             });
         } else navigate("/");
@@ -52,7 +52,7 @@ return post ? (
 
           {isAuthor && (
             <div className="flex gap-2 shrink-0">
-              <Link to={`/edit-post/${post.slug}`}>
+              <Link to={`/post/${post.slug}/edit`}>
                 <Button bgColor="bg-green-600">
                   Edit
                 </Button>

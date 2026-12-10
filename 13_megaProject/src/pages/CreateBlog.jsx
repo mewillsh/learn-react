@@ -1,8 +1,9 @@
 import { Container , PostForm } from "../components";
 function CreateBlog(){
+    return(
     <Container>
         <PostForm/>
-    </Container>
+    </Container>)
 }
 
 export default CreateBlog;

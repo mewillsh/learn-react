@@ -16,7 +16,7 @@ function EmptyState() {
       </p>
 
       <Link
-        to={userData?"/createPost":"/login"}
+        to={userData?"/create":"/login"}
         className="mt-6 rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700 transition"
       >
         {userData ? "Create Post":"Login"}

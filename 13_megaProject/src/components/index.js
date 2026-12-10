@@ -14,5 +14,6 @@ import { Card } from "./Card";
 import EmptyState from "./EmptyState";
 import PostSkeleton from "./PostSkeleton";
 import Protect from "./AuthLayout";
+import HomeSkeleton from "./HomeSkeleton";
 
-export {Header,Footer,Container,LogOutBtn,Logo,Button,Input,RTE,Select,Login,Signup,PostForm,Card,EmptyState,PostSkeleton,Protect}
+export {Header,Footer,Container,LogOutBtn,Logo,Button,Input,RTE,Select,Login,Signup,PostForm,Card,EmptyState,PostSkeleton,Protect,HomeSkeleton}

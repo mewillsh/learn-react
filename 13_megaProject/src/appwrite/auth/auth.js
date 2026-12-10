@@ -43,7 +43,7 @@ class AuthObj{
     async getCurrentUser(){
         try {
             const user = await this.account.get()
-            console.log(`User is Authenticated ${user}`)
+            console.log("User got Authenticated Successfully")
             return user
         } catch (error) {
             console.log(`User is not Autheticated ${error}`)

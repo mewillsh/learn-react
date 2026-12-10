@@ -1,11 +1,17 @@
 import { useState,useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import HomeSkeleton from "./HomeSkeleton";
 
 function Protect({Authenticate = true , children}){
     const authStatus = useSelector((state)=>state.auth.status)
     const [loading,setLoading] = useState(true)
     const navigate = useNavigate()
+    console.log({
+  Authenticate,
+  authStatus,
+  loading
+})
 
     useEffect(()=>{
         if(Authenticate){
@@ -16,6 +22,7 @@ function Protect({Authenticate = true , children}){
         }
         else{
             if(authStatus){
+                console.log("redirecting to home")
                 navigate('/')
                 return;
             }
@@ -23,7 +30,7 @@ function Protect({Authenticate = true , children}){
         setLoading(false)
     },[navigate,authStatus,Authenticate])
     return (
-        loading ? <h1>Loading</h1> : <>{children}</>
+        loading ? <HomeSkeleton/> : <>{children}</>
     )
 }
 

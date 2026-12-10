@@ -12,13 +12,8 @@ function Header() {
             active: isActive
         },
         {
-            name: "All Post",
-            slug: "/all-post",
-            active: isActive
-        },
-        {
             name: "Add Post",
-            slug: "/add-post",
+            slug: "/create",
             active: isActive
         },
         {
@@ -28,7 +23,7 @@ function Header() {
         },
         {
             name: "Singup",
-            slug: "/sign-up",
+            slug: "/signup",
             active: !isActive
         }
     ]
@@ -46,7 +41,7 @@ function Header() {
                             (item) =>
                                 item.active && (
                                     <li key={item.slug}>
-                                        <button onClick={() => navigate(item.slug)} className="
+                                        <button onClick={() => navigate(`${item.slug}`)} className="
                     text-gray-700
                     font-medium
                     transition-all

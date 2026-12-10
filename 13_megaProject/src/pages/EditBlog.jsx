@@ -1,17 +1,20 @@
 import configService from "../appwrite/config/config";
 import { useState,useEffect } from "react";
 import {useNavigate , useParams} from "react-router-dom"
-import { Container, PostForm} from "../components";
+import { Container, PostForm, PostSkeleton} from "../components";
 function EditBlog(){
-    const [post,setPost] = useState()
+    const [post,setPost] = useState(null)
     const {slug} = useParams()
     const navigate = useNavigate()
     useEffect(()=>{
         configService.getPost(slug).then((result)=>setPost(result)).catch(()=>navigate("/"))
-    },[post,slug])
+    },[slug,navigate])
     return(
         <Container>
-            <PostForm post={post}/>
+            {
+                post ? <PostForm post={post}/> :  <PostSkeleton/>
+            }
+            
         </Container>
     )
 }

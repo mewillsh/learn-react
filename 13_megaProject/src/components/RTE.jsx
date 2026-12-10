@@ -1,7 +1,7 @@
 import { Controller } from "react-hook-form"
 import TinyEditor from "./TinyEditor"
 
-function RTE({ name, label, control }) {
+function RTE({ name, label, control,defaultValue }) {
     return (
         <>
             {label && (
@@ -10,7 +10,7 @@ function RTE({ name, label, control }) {
             <Controller
                 name={name}
                 control={control}
-                defaultValue="Start Typing"
+                defaultValue={defaultValue}
                 render={({ field: { onChange, value } }) => (
                     <TinyEditor onChange={onChange} value={value} />
                 )}
