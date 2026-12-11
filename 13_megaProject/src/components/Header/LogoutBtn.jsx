@@ -1,12 +1,13 @@
 import AuthService from "../../appwrite/auth/auth"
 import { logout } from "../../store/authSlice"
 import { useDispatch } from "react-redux"
-
+import { emptyPost } from "../../store/postSlice"
 function LogOutBtn(){
     const dispath = useDispatch()
     const logoutHandler = ()=>{
         AuthService.logOut().then(()=>{
             dispath(logout())
+            dispath(emptyPost())
         })
 }
     return(

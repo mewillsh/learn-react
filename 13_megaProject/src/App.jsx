@@ -21,7 +21,7 @@ function App() {
       .finally(setLoading(false))
   }, [])
   if (loading) {
-    return HomeSkeleton;
+    return <HomeSkeleton/>;
   }
   return (
     <>

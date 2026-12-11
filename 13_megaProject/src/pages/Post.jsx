@@ -3,12 +3,15 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import configService from "../appwrite/config/config";
 import { Button, Container,PostSkeleton } from "../components";
 import parse from "html-react-parser";
-import { useSelector } from "react-redux";
+import { useSelector,useDispatch} from "react-redux";
+import { setPosts } from "../store/postSlice";
 
 export default function Post() {
     const [post, setPost] = useState(null);
     const { slug } = useParams();
     const navigate = useNavigate();
+    const posts = useSelector((state)=>state.posts.postData);
+    let dispatch = useDispatch()
 
     const userData = useSelector((state) => state.auth.userData);
 
@@ -16,18 +19,21 @@ export default function Post() {
 
     useEffect(() => {
         if (slug) {
-            configService.getPost(slug).then((post) => {
-                if (post) {setPost(post);}
-                else navigate("/");
-            });
+            let result = posts.find((curr)=>curr.slug == slug)
+            if(result)setPost(result)
+            else navigate("/")
         } else navigate("/");
-    }, [slug, navigate]);
+    }, [slug, navigate,posts]);
 
     const deletePost = async () => {
         let result = await configService.DeletePost(post.$id)
         if(result){
+          let newPosts = posts.filter((curr)=>curr.$id!=post.$id)
+        dispatch(setPosts(newPosts))
+        if(result){
             await configService.DeletePostImage(post.featuredImage);
             navigate("/")
+        }
         }
     };
 

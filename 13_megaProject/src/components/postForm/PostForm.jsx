@@ -1,14 +1,19 @@
-import { useCallback, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import configService from "../../appwrite/config/config";
 import slug from 'slug'
 import { Button, Input, RTE, Select } from "../index"
+import { useSelector , useDispatch } from "react-redux";
+import { setPosts } from "../../store/postSlice";
 
 function PostForm({ post }) {
     const navigate = useNavigate()
     const userData = useSelector((state) => state.auth.userData)
+    let catchePost = useSelector((state)=> state.posts.postData)
+    const dispatch = useDispatch()
+    const [error,setError] = useState(null)
+    const [loading,setLoading] = useState(true)
     const { register, handleSubmit, control, watch, setValue,getValues } = useForm({
         defaultValues: {
             "title": post?.title || "",
@@ -25,6 +30,10 @@ function PostForm({ post }) {
                 postData.featuredImage = file.$id
             }
             const dbPost = await configService.UpdatePost(post.$id, postData)
+            if(dbPost){
+                let result = catchePost.map((curr)=>curr.$id == dbPost.$id ? dbPost : curr)
+                dispatch(setPosts(result))
+            }
             if(file && dbPost){
                 await configService.DeletePostImage(post.featuredImage)
             }
@@ -39,7 +48,9 @@ function PostForm({ post }) {
                 data.featuredImage = fileId
                 const dbPost = await configService.createPost({ ...data,userId : userData.$id,})
                 if (dbPost) {
-                    navigate(`/post/${dbPost.slug}`)
+                  const updatedPost = [...catchePost,dbPost]
+                  dispatch(setPosts(updatedPost))
+                  navigate(`/post/${dbPost.slug}`)
                 }
             }
         }
@@ -127,7 +138,7 @@ function PostForm({ post }) {
           <Input
             label="Featured Image"
             type="file"
-            accept="image/png,image/jpg,image/jpeg,image/gif"
+            accept="image/png,image/jpg,image/jpeg,image/gif,image/webp"
             className="mb-5"
             {...register("image", {
               required: !post,

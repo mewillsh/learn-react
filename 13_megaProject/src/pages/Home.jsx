@@ -1,17 +1,21 @@
 import configService from "../appwrite/config/config";
 import { Card, Container, EmptyState, HomeSkeleton } from "../components";
 import { useState, useEffect } from "react";
+import { useSelector , useDispatch } from "react-redux";
+import {setPosts} from "../store/postSlice"
 
 function Home() {
     const [post, setPost] = useState([])
     const [loading, setLoading] = useState(true)
+    const posts = useSelector((post)=>post.posts.postData)
+    const dispatch = useDispatch()
     useEffect(() => {
         const fetchPosts = async () => {
             try {
-                const result = await configService.getAllPost([]);
-
-                if (result) {
-                    setPost(result.rows);
+                if(posts.length==0){
+                    const result = await configService.getAllPost([]);
+                    console.log("Fetching the post from the database-----------------------------")
+                    dispatch(setPosts(result.rows))
                 }
             } catch (error) {
                 console.log(error);
@@ -21,12 +25,12 @@ function Home() {
         };
 
         fetchPosts();
-    }, []);
+    }, [posts.length,dispatch]);
 
     if (loading) {
         return <HomeSkeleton />
     }
-    if (post.length === 0) {
+    if (posts.length === 0) {
         return (
             <Container>
                 <EmptyState />
@@ -54,7 +58,7 @@ function Home() {
       gap-6
     ">
                     {
-                        post.map((curr) => (
+                        posts.map((curr) => (
                             <Card title={curr.title}
                                 featuredImage={curr.featuredImage}
                                 slug={curr.slug}
