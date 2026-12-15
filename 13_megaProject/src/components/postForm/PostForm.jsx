@@ -12,9 +12,8 @@ function PostForm({ post }) {
     const userData = useSelector((state) => state.auth.userData)
     let catchePost = useSelector((state)=> state.posts.postData)
     const dispatch = useDispatch()
-    const [error,setError] = useState(null)
     const [loading,setLoading] = useState(true)
-    const { register, handleSubmit, control, watch, setValue,getValues } = useForm({
+    const { register, handleSubmit, control, watch, setValue,getValues ,setError ,formState:{errors} } = useForm({
         defaultValues: {
             "title": post?.title || "",
             "content": post?.content || "",
@@ -24,6 +23,14 @@ function PostForm({ post }) {
     });
     const handleFormSubmit = async (data) => {
         if (post) {
+          let existingPost = await configService.checkUnique(data.slug)
+          if(existingPost && existingPost.rows[0].$id !== post.$id){
+              setError("slug",{
+                type:"manual",
+                message:"Slug Should be Unique"
+              })
+              return;              
+          }
             let file = data.image[0] ? await configService.UploadPostImage(data.image[0]) : null
             const postData = { ...data }
             if (file) {
@@ -42,6 +49,14 @@ function PostForm({ post }) {
             }
         }
         else {
+            let existingPost = await configService.checkUnique(data.slug)
+            if(existingPost.rows[0]){
+              setError("slug",{
+                type:"manual",
+                message:"Slug Should be Unique"
+              })
+              return;
+            }
             let file = await configService.UploadPostImage(data.image[0])
             if (file) {
                 let fileId = file.$id
@@ -102,7 +117,7 @@ function PostForm({ post }) {
             className="mb-5"
             {...register("title", { required: true })}
           />
-
+          <div>
           <Input
             label="Slug"
             placeholder="auto-generated-slug"
@@ -116,6 +131,12 @@ function PostForm({ post }) {
               );
             }}
           />
+            {errors.slug && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.slug.message}
+              </p>
+            )}
+          </div>
 
           <div className="mt-6">
             <RTE

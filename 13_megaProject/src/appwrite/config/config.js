@@ -50,6 +50,20 @@ class configObj {
         }
     }
 
+    async checkUnique(slug) {
+        try {
+            let result = await this.tableDb.listRows({
+                databaseId: conf.appwriteDatabaseId,
+                tableId: conf.appwriteCollectionId,
+                queries:[Query.equal("slug",slug)]
+            })
+            return result
+        } catch (error) {
+            console.log("DB fetch Post Error: ",error)
+            return null
+        }
+    }
+
     async getAllPost(queries = [Query.equal("status","active")]) {
         try {
             let result = await this.tableDb.listRows({
@@ -79,10 +93,10 @@ class configObj {
                     slug:slug
                 }
             })
-            console.log(`DB post Updation Result: ${result}`)
+            console.log(`DB post Updation Completed`)
             return result
         } catch (error) {
-            console.log(`DB post Updation Error ${error}`)
+            console.log(`DB post Updation Error`)
             return null
         }
     }
@@ -94,10 +108,10 @@ class configObj {
                 tableId: conf.appwriteCollectionId,
                 rowId: rowId
             })
-            console.log(`DB post Deleted Result: ${result}`)
+            console.log(`DB post Deleted`)
             return true
         } catch (error) {
-            console.log(`DB post Deletion Error ${error}`)
+            console.log(`DB post Deletion Error`)
             return false
         }
 
@@ -123,6 +137,7 @@ class configObj {
                 bucketId:conf.appwriteBucketId,
                 fileId:fileId
             })
+            console.log("deleted the post image")
             return true
         } catch (error) {
             console.log("DeletePostImage :: config.js Error",error)
